@@ -1,0 +1,7 @@
+The deployment strategy for the Incident Management System centers around producing a consistent, self-contained Docker image and using that image as the single artifact for all environments. The React UI is first built using npm, and that bundle is placed inside a Docker image alongside Nginx, which serves the static files. This means the application’s runtime environment is fully defined inside the image, making it portable and easy to manage.
+
+Once the image is built, it’s tagged with a version and pushed to a container registry. Any cloud provider can then pull the exact image it needs, ensuring that the deployment process is the same everywhere. As long as the target platform supports Docker, the application can be deployed without extra configuration or custom setup.
+
+For reliability, deployments can use a blue-green approach. In this model, a new version of the application is started in parallel with the existing version. The new one is validated while the current version remains active. Only when the new version is confirmed to be working as expected is traffic switched over. This avoids downtime and provides a straightforward rollback path by simply reverting traffic to the previous version.
+
+This strategy keeps the deployment simple, consistent, and cloud-agnostic, making it easy to release updates frequently while maintaining stability.

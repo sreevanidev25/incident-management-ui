@@ -1,0 +1,144 @@
+$bg-dark: hsl(0, 0%, 10%);
+$bg-row: #313030;
+$bg-row-hover: #272727;
+$text-primary: #ffffff;
+$text-secondary: #b0b0b0;
+$border-color: #404040;
+
+.incidents-container {
+  background-color: $bg-dark;
+  color: $text-primary;
+}
+
+.incidents-title {
+  padding-top: 1rem;
+  padding-left: 1rem;
+  padding-bottom: 1rem;
+  margin-top: 0px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  background-color: $bg-row;
+  margin-bottom: 0px;
+}
+
+.incidents-loading,
+.incidents-error {
+  padding: 2rem;
+  text-align: center;
+  color: $text-secondary;
+}
+
+// Table View (Desktop)
+.incidents-table-wrapper {
+  overflow-x: auto;
+}
+
+.incidents-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: $bg-row;
+  
+  thead {
+    background-color: #40413f;
+    
+    th {
+      padding: 1rem;
+      text-align: center;
+      font-weight: 600;
+      border-bottom: 2px solid $border-color;
+      color: $text-primary;
+    }
+  }
+  
+  tbody {
+    tr.incident-row {
+      background-color: $bg-row;
+      transition: background-color 0.2s ease;
+      
+      &:hover {
+        background-color: $bg-row-hover;
+      }
+      
+      td {
+        padding: 1rem;
+        border-bottom: 1px solid $border-color;
+      }
+    }
+  }
+}
+
+.priority-cell {
+  width: 60px;
+  text-align: center;
+}
+
+.priority-icon {
+  display: block;
+  margin: 0 auto;
+}
+
+.priority-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  width: fit-content;
+  
+  &.priority-1 {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+  }
+  
+  &.priority-2 {
+    background-color: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+  }
+  
+  &.priority-3 {
+    background-color: rgba(59, 130, 246, 0.2);
+    color: #3b82f6;
+  }
+}
+
+// List View (Mobile)
+.incidents-list {
+  display: flex;
+  flex-direction: column;
+  background-color: $bg-row;
+}
+
+.incident-card {
+  display: flex;
+  border-top: 1px solid white;
+  padding: 1rem;
+  transition: background-color 0.2s ease;
+  
+  &:hover {
+    background-color: $bg-row-hover;
+  }
+}
+
+.incident-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.incident-card-body {
+  font-size: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  margin-left: 10px;
+  text-align: left;
+
+  .incident-location {
+    font-size: 0.875rem;
+  }
+  
+  .incident-name {
+    margin-bottom: 0.5rem;
+  }
+}
